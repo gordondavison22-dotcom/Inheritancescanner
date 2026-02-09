@@ -8,7 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -17,11 +21,10 @@
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      line-height: 1.6;
     }
 
+    /* Background layers */
     .bg {
       position: fixed;
       inset: 0;
@@ -42,7 +45,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 45%;
+      height: 40%;
       background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=2000') bottom/cover repeat-x;
       opacity: 0.04;
       animation: skyline 240s linear infinite;
@@ -59,6 +62,7 @@
       100% { background-position: -4000px bottom; }
     }
 
+    /* Floating text — hidden on mobile */
     .float {
       position: absolute;
       color: rgba(255,255,255,0.06);
@@ -67,19 +71,24 @@
       z-index: -1;
       animation: floatText 18s ease-in-out infinite;
       user-select: none;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .float { display: block; }
     }
 
     .recon {
       top: 12%;
       left: 6%;
-      font-size: 9.5rem;
+      font-size: clamp(6rem, 12vw, 9.5rem);
       transform: rotate(-10deg);
     }
 
     .helped {
       bottom: 18%;
       right: 5%;
-      font-size: 8rem;
+      font-size: clamp(5rem, 10vw, 8rem);
       transform: rotate(7deg);
       animation-delay: 5s;
     }
@@ -89,19 +98,24 @@
       50%      { transform: translateY(-40px) rotate(calc(var(--rot, 0deg) + 4deg)); opacity: 0.11; }
     }
 
+    /* Main content */
     .content {
       position: relative;
       z-index: 1;
-      padding: 60px 24px 40px;
-      max-width: 680px;
+      padding: clamp(2rem, 5vw, 4rem) 1.5rem;
+      max-width: 720px;
       margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     h1 {
-      font-size: 3.6rem;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
       font-weight: 800;
       letter-spacing: -0.04em;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.6rem;
       background: linear-gradient(90deg, #ffffff, #d1d5db);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -109,28 +123,30 @@
     }
 
     .subtitle {
-      font-size: 1.28rem;
+      font-size: clamp(1.1rem, 3vw, 1.28rem);
       color: #cbd5e1;
       line-height: 1.8;
-      margin-bottom: 4rem;
+      margin-bottom: 3.5rem;
+      text-align: center;
     }
 
     .subtitle span {
       display: block;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.9rem;
     }
 
     .btn-wrapper {
       display: flex;
       justify-content: center;
+      margin-bottom: 4rem;
     }
 
     .btn {
       background: linear-gradient(90deg, #10b981, #059669);
       color: white;
-      font-size: 1.45rem;
+      font-size: clamp(1.25rem, 3.5vw, 1.45rem);
       font-weight: 700;
-      padding: 20px 72px;
+      padding: clamp(16px, 4vw, 20px) clamp(48px, 10vw, 72px);
       border: none;
       border-radius: 16px;
       cursor: pointer;
@@ -144,7 +160,7 @@
     }
 
     .sponsored {
-      margin-top: 5rem;
+      margin-top: 4rem;
       color: #64748b;
       font-size: 1rem;
       text-align: center;
@@ -153,25 +169,25 @@
     .sponsored-logos {
       display: flex;
       justify-content: center;
-      gap: 40px;
+      gap: clamp(20px, 5vw, 40px);
       margin-top: 1.8rem;
       flex-wrap: wrap;
     }
 
     .sponsored-logos img {
-      height: 52px;
+      height: clamp(36px, 8vw, 52px);
       opacity: 0.8;
       transition: opacity 0.3s;
     }
 
     .sponsored-logos img:hover { opacity: 1; }
 
-    /* === FORM, LOADING, RESULT === */
+    /* Card styles (form, loading, result) */
     .card {
       background: rgba(10,10,10,0.94);
       border: 1px solid #1e293b;
       border-radius: 18px;
-      padding: 48px 36px;
+      padding: clamp(32px, 6vw, 48px) clamp(20px, 5vw, 36px);
       margin: 3rem auto;
       backdrop-filter: blur(14px);
       max-width: 580px;
@@ -180,17 +196,17 @@
 
     .card.active { display: block; }
 
-    h2 { font-size: 2rem; font-weight: 700; margin-bottom: 2.4rem; color: white; }
+    h2 { font-size: clamp(1.8rem, 5vw, 2rem); font-weight: 700; margin-bottom: 2.4rem; color: white; }
 
     input, select {
       width: 100%;
-      padding: 16px 18px;
+      padding: clamp(14px, 3.5vw, 16px) 18px;
       margin: 16px 0;
       border-radius: 12px;
       border: 1px solid #334155;
       background: #0f0f0f;
       color: #e2e8f0;
-      font-size: 1.08rem;
+      font-size: clamp(1rem, 3vw, 1.08rem);
     }
 
     input:focus, select:focus {
@@ -214,9 +230,9 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .loading-text { font-size: 1.32rem; color: #94a3b8; }
+    .loading-text { font-size: clamp(1.2rem, 3.5vw, 1.32rem); color: #94a3b8; }
 
-    .result-title { font-size: 2.7rem; font-weight: 800; color: #34d399; margin-bottom: 2rem; }
+    .result-title { font-size: clamp(2.2rem, 6vw, 2.7rem); font-weight: 800; color: #34d399; margin-bottom: 2rem; }
 
     .asset {
       background: rgba(52,211,153,0.07);
@@ -225,10 +241,11 @@
       padding: 20px;
       margin: 18px 0;
       text-align: left;
+      font-size: clamp(0.98rem, 2.8vw, 1.08rem);
     }
 
     .total {
-      font-size: 2.05rem;
+      font-size: clamp(1.8rem, 5vw, 2.05rem);
       font-weight: 800;
       color: #fbbf24;
       margin: 2.8rem 0;
@@ -244,7 +261,7 @@
     }
 
     .fee-amount {
-      font-size: 1.8rem;
+      font-size: clamp(1.5rem, 4.5vw, 1.8rem);
       font-weight: 700;
       color: #fbbf24;
       margin: 1.6rem 0;
@@ -257,7 +274,7 @@
       border-radius: 10px;
       padding: 16px;
       font-family: monospace;
-      font-size: 1rem;
+      font-size: clamp(0.92rem, 2.5vw, 1rem);
       word-break: break-all;
       color: #cbd5e1;
       margin: 1.5rem 0;
@@ -295,12 +312,12 @@
     <h1>Next of Kin Inheritance Scanner</h1>
 
     <div class="subtitle">
-      <div style="margin-bottom: 1.4rem; font-weight: 500;">
+      <span style="margin-bottom: 1.4rem; display: block; font-weight: 500;">
         Many parents quietly add their children as next of kin or beneficiaries
-      </div>
-      <div style="font-weight: 400;">
+      </span>
+      <span style="font-weight: 400;">
         on cryptocurrency wallets, bank accounts, properties and other valuable assets.
-      </div>
+      </span>
     </div>
 
     <div class="btn-wrapper">
