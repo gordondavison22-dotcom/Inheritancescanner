@@ -25,11 +25,9 @@
       color: #f1f5f9;
       min-height: 100vh;
       line-height: 1.6;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* Background */
+    /* Background layers */
     .bg {
       position: fixed;
       inset: 0;
@@ -52,7 +50,7 @@
       right: 0;
       height: 40%;
       background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=2000') bottom/cover repeat-x;
-      opacity: 0.035;
+      opacity: 0.03;
       animation: skyline 280s linear infinite;
     }
 
@@ -67,7 +65,7 @@
       100% { background-position: -4000px bottom; }
     }
 
-    /* Floating text - hidden on small screens */
+    /* Floating text - desktop only */
     .float {
       position: absolute;
       color: rgba(255,255,255,0.05);
@@ -83,49 +81,42 @@
       .float { display: block; }
     }
 
-    .recon {
-      top: 10%;
-      left: 4%;
-      font-size: clamp(5rem, 12vw, 9rem);
-      transform: rotate(-12deg);
-    }
-
-    .helped {
-      bottom: 15%;
-      right: 4%;
-      font-size: clamp(4.5rem, 10vw, 8rem);
-      transform: rotate(8deg);
-      animation-delay: 6s;
-    }
+    .recon { top: 10%; left: 4%; font-size: clamp(5rem, 12vw, 9rem); transform: rotate(-12deg); }
+    .helped { bottom: 15%; right: 4%; font-size: clamp(4.5rem, 10vw, 8rem); transform: rotate(8deg); animation-delay: 6s; }
 
     @keyframes floatText {
       0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); opacity: 0.05; }
-      50%      { transform: translateY(-35px) rotate(calc(var(--rot, 0deg) + 3deg)); opacity: 0.09; }
+      50% { transform: translateY(-35px) rotate(calc(var(--rot, 0deg) + 3deg)); opacity: 0.09; }
     }
 
-    /* Main content */
-    .content {
-      position: relative;
-      z-index: 1;
+    /* All pages centered */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding: clamp(1.5rem, 5vw, 3rem) 1rem;
+      text-align: center;
+    }
+
+    .container, .card {
       width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      flex: 1;
+      max-width: 640px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
+      gap: 1.5rem;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 7vw, 3.6rem);
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       margin-bottom: 1.5rem;
       background: linear-gradient(90deg, #ffffff, #d1d5db);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-align: center;
     }
 
     .subtitle {
@@ -133,18 +124,12 @@
       color: #cbd5e1;
       line-height: 1.75;
       margin-bottom: 3rem;
-      text-align: center;
+      max-width: 540px;
     }
 
     .subtitle span {
       display: block;
-      margin-bottom: 0.7rem;
-    }
-
-    .btn-wrapper {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 4rem;
+      margin-bottom: 0.8rem;
     }
 
     .btn {
@@ -152,12 +137,13 @@
       color: white;
       font-size: clamp(1.2rem, 4vw, 1.4rem);
       font-weight: 700;
-      padding: clamp(14px, 4vw, 18px) clamp(40px, 10vw, 64px);
+      padding: clamp(16px, 5vw, 20px) clamp(48px, 12vw, 72px);
       border: none;
       border-radius: 14px;
       cursor: pointer;
       transition: all 0.3s ease;
       box-shadow: 0 12px 32px rgba(16,185,129,0.35);
+      min-width: 240px;
     }
 
     .btn:hover {
@@ -166,53 +152,58 @@
     }
 
     .sponsored {
-      margin-top: 3.5rem;
+      margin-top: 3rem;
       color: #64748b;
       font-size: clamp(0.9rem, 2.5vw, 1rem);
-      text-align: center;
     }
 
     .sponsored-logos {
       display: flex;
       justify-content: center;
-      gap: clamp(16px, 5vw, 36px);
+      gap: clamp(20px, 6vw, 48px);
       margin-top: 1.5rem;
       flex-wrap: wrap;
     }
 
     .sponsored-logos img {
-      height: clamp(32px, 8vw, 48px);
-      opacity: 0.8;
+      height: clamp(40px, 12vw, 60px);
+      width: auto;
+      opacity: 0.85;
       transition: opacity 0.3s;
     }
 
     .sponsored-logos img:hover { opacity: 1; }
 
-    /* === Form, Loading, Result === */
+    /* Cards */
     .card {
       background: rgba(10,10,10,0.94);
       border: 1px solid #1e293b;
       border-radius: 16px;
-      padding: clamp(24px, 5vw, 44px) clamp(16px, 4vw, 32px);
-      margin: 2rem auto;
+      padding: clamp(32px, 6vw, 44px) clamp(20px, 5vw, 32px);
       backdrop-filter: blur(12px);
-      max-width: 560px;
-      width: 100%;
       display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 560px;
     }
 
-    .card.active { display: block; }
+    .card.active {
+      display: flex;
+    }
 
     h2 {
       font-size: clamp(1.7rem, 5vw, 2rem);
       font-weight: 700;
       margin-bottom: 2rem;
       color: white;
-      text-align: center;
     }
 
     input, select {
       width: 100%;
+      max-width: 420px;
       padding: clamp(14px, 3.5vw, 16px) 16px;
       margin: 14px 0;
       border-radius: 10px;
@@ -220,6 +211,7 @@
       background: #0f0f0f;
       color: #e2e8f0;
       font-size: clamp(1rem, 3vw, 1.06rem);
+      text-align: center;
     }
 
     input:focus, select:focus {
@@ -238,7 +230,7 @@
       border-top: 5px solid #34d399;
       border-radius: 50%;
       animation: spin 1s linear infinite;
-      margin: 0 auto 1.8rem;
+      margin: 0 auto 2rem;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -246,7 +238,7 @@
     .loading-text {
       font-size: clamp(1.15rem, 3.5vw, 1.28rem);
       color: #94a3b8;
-      text-align: center;
+      margin-top: 1rem;
     }
 
     .result-title {
@@ -254,7 +246,6 @@
       font-weight: 800;
       color: #34d399;
       margin-bottom: 1.8rem;
-      text-align: center;
     }
 
     .asset {
@@ -264,6 +255,8 @@
       padding: 18px;
       margin: 16px 0;
       font-size: clamp(0.95rem, 2.8vw, 1.06rem);
+      max-width: 420px;
+      width: 100%;
     }
 
     .total {
@@ -271,7 +264,6 @@
       font-weight: 800;
       color: #fbbf24;
       margin: 2.5rem 0;
-      text-align: center;
     }
 
     .payment-area {
@@ -280,6 +272,8 @@
       border-radius: 14px;
       padding: clamp(20px, 5vw, 28px);
       margin-top: 2.5rem;
+      max-width: 420px;
+      width: 100%;
     }
 
     .fee-amount {
@@ -287,7 +281,6 @@
       font-weight: 700;
       color: #fbbf24;
       margin: 1.4rem 0;
-      text-align: center;
     }
 
     .address-box {
@@ -352,8 +345,7 @@
       <div class="sponsored-logos">
         <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Bitcoin">
         <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Ethereum_logo_2014.svg" alt="Ethereum">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Bank_icon.svg" alt="Bank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Realtor.com_logo.svg/512px-Realtor.com_logo.svg.png" alt="Realtor">
+        <img src="https://img.icons8.com/color/512/bank.png" alt="Bank">
       </div>
     </div>
   </div>
@@ -379,7 +371,7 @@
   <input type="text" id="location" placeholder="City / State / Country" />
   <input type="email" id="yourEmail" placeholder="Your Email Address" required />
 
-  <button class="btn" onclick="startScan()" style="margin-top:1.8rem; width:100%;">
+  <button class="btn" onclick="startScan()" style="margin-top:2rem; width:100%; max-width:420px;">
     START FREE SCAN
   </button>
 </div>
@@ -480,7 +472,7 @@
       document.getElementById('loading').classList.remove('active');
       document.getElementById('result').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 4000);
+    }, 15000); // 15 seconds
   }
 
   function copyAddress() {
@@ -488,4 +480,10 @@
     navigator.clipboard.writeText(address).then(() => {
       alert('Bitcoin address copied to clipboard!');
     }).catch(() => {
-      alert
+      alert('Failed to copy');
+    });
+  }
+</script>
+
+</body>
+</html>
