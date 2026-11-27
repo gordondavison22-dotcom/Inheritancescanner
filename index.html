@@ -258,4 +258,253 @@ input:focus{border-color:var(--line-2);background:rgba(0,255,157,.05);box-shadow
           <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div id="qr"></div>
         </div></div>
         <div class="addr-box">
-          <div class="addr-lbl"><span>deposit address</span><button class="mini-copy" id="copyAddr"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12"
+          <div class="addr-lbl"><span>deposit address</span><button class="mini-copy" id="copyAddr"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>copy</button></div>
+          <div class="addr" id="daddr">—</div>
+        </div>
+        <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 9v5M12 17.5v.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div id="dwarntxt"></div></div>
+        <div class="timer" id="timer"><span>rate held for</span><b id="tval">15:00</b></div>
+        <button class="btn btn-main" id="sent">I've paid<svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button>
+        <button class="link" id="backd">← change payment method</button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" id="s3">
+      <div class="vip-card"><div class="vip-inner">
+        <div class="crown"><svg viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8Z"/><path d="M5 19h14"/></svg></div>
+        <div class="seats"><span class="dot"></span>2 seats left this quarter</div>
+        <div class="eyebrow">step 03 — highest clearance</div>
+        <h1>Unlock <em>VIP 9</em>.</h1>
+        <p class="lede">Nine members. One room above the room. Full bios, a private line to every host, and live calls where positions get sized together. The floor stays shut until this clears.</p>
+        <div class="price-row"><div class="price"><span>$</span>1,500</div><div class="was">per month</div></div>
+        <ul class="feats">
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><b>Investor bios in full</b> — theses, sizing, track record</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><b>One-on-one chat</b> with any of the nine hosts</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><b>Live group calls</b>, twice a week, cameras on</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Everything in standard access</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Early reads before the feed</li>
+        </ul>
+        <div class="pays" id="pays3"><button class="pay on" data-pay="BTC">BTC</button><button class="pay" data-pay="ETH">ETH</button><button class="pay" data-pay="USDC">USDC</button></div>
+        <button class="btn btn-main" id="go3">Pay $1,500 — take the seat<svg viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8Z"/></svg></button>
+        <p class="fine">No way past this step. VIP 9 is the only route to the card.</p>
+      </div></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" id="s4">
+      <div class="card">
+        <div class="eyebrow">cleared</div>
+        <h1>You're <em>in</em>.</h1>
+        <p class="lede" id="s4lede">Top floor. Nine seats. Your card is below — the hosts have your handle and the call link follows by email.</p>
+        <div class="idcard">
+          <div class="id-top"><div class="id-ava" id="ava">?</div><div class="id-tier" id="tier">VIP 9</div></div>
+          <div class="id-name" id="cname">—</div><div class="id-handle" id="chandle">@—</div>
+          <div class="id-foot">
+            <div><div class="id-lbl">member id</div><div class="id-val" id="mid">CCS-0000</div></div>
+            <div style="text-align:right"><div class="id-lbl">issued</div><div class="id-val" id="cdate">—</div></div>
+          </div>
+        </div>
+        <div style="margin-top:22px;display:grid;gap:10px">
+          <button class="btn btn-ghost" id="copy">Copy member ID</button>
+          <button class="btn btn-ghost" id="restart">Sign out</button>
+        </div>
+        <p class="fine">Your seat is stored on this device. Signing out keeps the account — you can sign back in any time.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const steps = ['s1','signin','s2','sd','s3','s4'];
+const segs = [...document.querySelectorAll('.seg')];
+const segOf = {s1:0,signin:0,s2:1,sd:1,s3:2,s4:2};
+const S = { user:'', email:'', tier:'std', pay:'BTC', amount:999, forWhat:'std', memberId:'' };
+const ADDR = { BTC:'bc1qg805p5zwg5lqwkct06rnr9uqd9xst428qcyk57', ETH:'0x4C705fAA125F3f5CBa72755dA3C561efbeB9385b', USDC:'0x4C705fAA125F3f5CBa72755dA3C561efbeB9385b' };
+const NET = {
+  BTC:'<b>Bitcoin network only.</b> Not BEP-20, not a Lightning wrapper — wrong-network sends are unrecoverable.',
+  ETH:'<b>Ethereum mainnet (ERC-20) only.</b> Base, Arbitrum and Optimism transfers will not arrive.',
+  USDC:'<b>USDC on Ethereum mainnet (ERC-20) only.</b> Not Base, not Solana. Confirm the network before signing.'
+};
+let timerId=null, left=900;
+
+/* ---------- storage ---------- */
+const USERS='ccs_users', SESSION='ccs_session';
+function users(){ try{ return JSON.parse(localStorage.getItem(USERS)||'{}'); }catch(e){ return {}; } }
+function saveUsers(u){ localStorage.setItem(USERS, JSON.stringify(u)); }
+function newMemberId(){ return 'CCS-'+Math.floor(1000+Math.random()*9000); }
+function saveAccount(){
+  const all=users();
+  all[S.email.toLowerCase()] = { user:S.user, email:S.email, pass:S.pass, tier:S.tier, memberId:S.memberId, paid1:false, created:Date.now() };
+  saveUsers(all);
+  localStorage.setItem(SESSION, S.email.toLowerCase());
+}
+function patchAccount(fields){
+  const all=users(), k=S.email.toLowerCase();
+  if(!all[k]) return;
+  Object.assign(all[k], fields);
+  saveUsers(all);
+}
+function current(){ const k=localStorage.getItem(SESSION); if(!k) return null; return users()[k] || null; }
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2400); }
+function go(name){
+  steps.forEach(id=>$('#'+id).classList.toggle('on', id===name));
+  const seg = segOf[name];
+  segs.forEach((s,i)=>{ s.classList.toggle('done', i<seg); s.classList.toggle('on', i===seg); });
+  if(name==='s2') $('#greet').textContent = S.user;
+  if(name==='sd') renderDeposit();
+  if(name==='s4') buildCard();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* counter */
+let n = 300000 + Math.floor(Math.random()*400);
+const fmt = v => v.toLocaleString('en-US');
+$('#count').textContent = fmt(n);
+setInterval(()=>{ n += 1 + Math.floor(Math.random()*3); $('#count').textContent = fmt(n); }, 2600);
+
+/* password */
+const pw=$('#p'), meter=$('#meter');
+pw.addEventListener('input', ()=>{
+  const v=pw.value; let s=0;
+  if(v.length>=8)s++; if(/[A-Z]/.test(v))s++; if(/\d/.test(v))s++; if(/[^A-Za-z0-9]/.test(v))s++;
+  if(v.length>=14)s=4;
+  meter.className='meter'+(v?' s'+s:'');
+});
+$('#eye').addEventListener('click', ()=>{ const on=pw.type==='password'; pw.type=on?'text':'password'; $('#eye').style.color=on?'var(--em)':''; });
+
+const bad = (id,err)=>{ $('#'+id).closest('.wrap').classList.toggle('bad',err); $('#e'+id).classList.toggle('on',err); return err; };
+const valid = ()=>{
+  const u=bad('u', !/^[A-Za-z0-9_]{3,20}$/.test($('#u').value.trim()));
+  const e=bad('e', !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test($('#e').value.trim()));
+  const p=bad('p', $('#p').value.length<8);
+  return !u&&!e&&!p;
+};
+['u','e','p'].forEach(id=>$('#'+id).addEventListener('input',()=>{
+  const w=$('#'+id).closest('.wrap'); if(w.classList.contains('bad')){ w.classList.remove('bad'); $('#e'+id).classList.remove('on'); }
+}));
+
+$('#go1').addEventListener('click', ()=>{
+  if(!valid()){ toast('Check the highlighted fields.'); return; }
+  const mail=$('#e').value.trim().toLowerCase();
+  if(users()[mail]){ toast('That email is already registered — sign in.'); go('signin'); $('#siE').value=mail; return; }
+  S.user=$('#u').value.trim();
+  S.email=$('#e').value.trim();
+  S.pass=$('#p').value;
+  S.memberId=newMemberId();
+  S.tier='std';
+  saveAccount();
+  toast('Identity verified.');
+  go('s2');
+});
+$('#p').addEventListener('keydown', e => { if(e.key === 'Enter') $('#go1').click(); });
+$('#back2').addEventListener('click', ()=>go('s1'));
+
+/* sign in */
+$('#toSignin').addEventListener('click', ()=>{ $('#esi').classList.remove('on'); go('signin'); });
+$('#toSignup').addEventListener('click', ()=>go('s1'));
+$('#signinGo').addEventListener('click', ()=>{
+  const mail=$('#siE').value.trim().toLowerCase(), p=$('#siP').value;
+  const acct=users()[mail];
+  if(!acct || acct.pass!==p){ $('#esi').classList.add('on'); return; }
+  $('#esi').classList.remove('on');
+  localStorage.setItem(SESSION, mail);
+  S.user=acct.user; S.email=acct.email; S.tier=acct.tier||'std'; S.memberId=acct.memberId;
+  toast('Welcome back, '+acct.user+'.');
+  if(S.tier==='vip9') go('s4');
+  else if(acct.paid1) go('s3');
+  else go('s2');
+});
+$('#siP').addEventListener('keydown', e => { if(e.key === 'Enter') $('#signinGo').click(); });
+
+function railBind(id){ $('#'+id).addEventListener('click', ev=>{
+  const b=ev.target.closest('.pay'); if(!b) return;
+  $('#'+id).querySelectorAll('.pay').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); S.pay=b.dataset.pay;
+}); }
+railBind('pays'); railBind('pays3');
+
+/* QR */
+function makeQR(text){
+  const box=$('#qr'); box.innerHTML='';
+  if(typeof qrcode==='undefined') return;
+  const qr=qrcode(0,'M'); qr.addData(text); qr.make();
+  box.innerHTML = qr.createSvgTag({cellSize:5,margin:0,scalable:true});
+}
+function renderDeposit(){
+  const a=ADDR[S.pay], vip=S.forWhat==='vip';
+  $('#depEyebrow').textContent = vip ? 'step 03 — payment' : 'step 02 — payment';
+  $('#damt').textContent='$'+S.amount.toLocaleString('en-US');
+  $('#dsub').textContent = S.pay==='USDC' ? S.amount+' USDC' : 'amount due';
+  $('#drail').textContent = S.pay + (S.pay==='ETH'||S.pay==='USDC' ? ' · ERC-20' : '');
+  $('#daddr').textContent=a; $('#dwarntxt').innerHTML=NET[S.pay];
+  $('#dlede').textContent = vip ? 'Scan or copy the address below, then confirm once the transfer is out. The seat opens the moment it clears.' : 'Scan or copy the address below, then confirm once the transfer is out.';
+  makeQR(S.pay==='ETH' ? 'ethereum:'+a : a);
+  left=900; clearInterval(timerId); paint();
+  timerId=setInterval(()=>{ left--; paint(); if(left<=0) clearInterval(timerId); },1000);
+}
+function paint(){
+  $('#tval').textContent = String(Math.max(0,Math.floor(left/60))).padStart(2,'0')+':'+String(Math.max(0,left%60)).padStart(2,'0');
+  $('#timer').classList.toggle('low', left<=120);
+}
+$('#copyAddr').addEventListener('click', ()=>{
+  const a=ADDR[S.pay];
+  if(navigator.clipboard) navigator.clipboard.writeText(a).then(()=>toast('Address copied.'),()=>toast('Copy failed.'));
+  else toast('Select and copy manually.');
+});
+
+$('#go2').addEventListener('click', ()=>{ S.amount=999; S.forWhat='std'; go('sd'); });
+$('#go3').addEventListener('click', ()=>{ S.amount=1500; S.forWhat='vip'; go('sd'); });
+$('#backd').addEventListener('click', ()=>{ clearInterval(timerId); go(S.forWhat==='vip'?'s3':'s2'); });
+
+$('#sent').addEventListener('click', ()=>{
+  clearInterval(timerId);
+  if(S.forWhat==='vip'){
+    S.tier='vip9'; patchAccount({ tier:'vip9' });
+    toast('Payment received.');
+    go('s4');
+  } else {
+    patchAccount({ paid1:true, rail:S.pay });
+    toast('Payment received. One step left.');
+    go('s3');
+  }
+});
+
+function buildCard(){
+  const h=S.user||'member';
+  $('#cname').textContent=h; $('#chandle').textContent='@'+h.toLowerCase();
+  $('#ava').textContent=h.slice(0,2).toUpperCase();
+  $('#tier').textContent='VIP 9';
+  $('#mid').textContent = S.memberId || (S.memberId=newMemberId());
+  $('#cdate').textContent = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+$('#copy').addEventListener('click', ()=>{
+  const id=$('#mid').textContent;
+  if(navigator.clipboard) navigator.clipboard.writeText(id).then(()=>toast('Copied.'),()=>toast(id)); else toast(id);
+});
+$('#restart').addEventListener('click', ()=>{
+  clearInterval(timerId);
+  localStorage.removeItem(SESSION);
+  ['u','e','p','siE','siP'].forEach(i=>$('#'+i).value='');
+  meter.className='meter'; S.tier='std'; S.pay='BTC'; S.forWhat='std';
+  document.querySelectorAll('.pay').forEach(p=>p.classList.toggle('on',p.dataset.pay==='BTC'));
+  toast('Signed out.');
+  go('s1');
+});
+
+/* boot */
+(function(){
+  const acct = current();
+  if(!acct){ go('s1'); return; }
+  S.user=acct.user; S.email=acct.email; S.tier=acct.tier||'std'; S.memberId=acct.memberId;
+  if(S.tier==='vip9') go('s4');
+  else if(acct.paid1) go('s3');
+  else go('s2');
+})();
+</script>
+</body>
+</html>
