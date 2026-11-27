@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03070a">
-<meta name="description" content="cryptocrushshow VIP 9 — nine investor bios, private lines, live group calls.">
+<meta name="description" content="Connecting top investors, sharing market ideas, creating opportunities and empowering upcoming investors. Everyone has a voice. Every idea matters.">
 <title>cryptocrushshow — VIP 9 access</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2303070a'/%3E%3Cpath d='M12 4 5 8v8l7 4 7-4V8l-7-4Z' fill='none' stroke='%2300ff9d' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +47,8 @@ body{margin:0;background:var(--void);min-height:100vh}
 h1{font-family:Sora;font-size:34px;line-height:1.06;letter-spacing:-.035em;margin:0 0 12px;font-weight:800}
 h1 em{font-style:normal;color:var(--em);text-shadow:0 0 30px rgba(0,255,157,.4)}
 .lede{color:var(--mut);font-size:14.5px;line-height:1.6;margin:0 0 22px;max-width:46ch}
+.lede .brk{display:block;margin-top:9px;color:#9db8ab}
+.lede .emo{letter-spacing:.08em}
 .proof{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(0,255,157,.045);margin-bottom:24px}
 .stack{display:flex;flex:none}
 .stack span{width:27px;height:27px;border-radius:50%;border:2px solid #07110d;margin-left:-9px;display:grid;place-items:center;font-family:Sora;font-size:10px;font-weight:700;color:#04120c}
@@ -109,7 +111,29 @@ input:focus{border-color:var(--line-2);background:rgba(0,255,157,.05);box-shadow
 .vip-inner{position:relative;z-index:1;background:#050f0b;border-radius:calc(var(--r) - 2px);padding:28px 26px}
 .crown{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(0,255,157,.28),rgba(0,255,157,.06));border:1px solid var(--line-2);margin-bottom:16px;box-shadow:0 0 30px rgba(0,255,157,.3)}
 .crown svg{width:22px;height:22px;stroke:var(--em);fill:none;stroke-width:1.8}
-.seats{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--em);border:1px solid var(--line-2);border-radius:999px;padding:6px 11px;margin-bottom:14px;background:rgba(0,255,157,.07)}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.seats,.watch{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 11px}
+.seats{color:var(--em);border:1px solid var(--line-2);background:rgba(0,255,157,.07)}
+.watch{color:var(--mut);border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.03)}
+.watch b{color:var(--txt);font-variant-numeric:tabular-nums}
+.dir{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.28);padding:14px;margin:22px 0 6px}
+.dir-head{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.dir-head b{color:var(--em)}
+.bio{position:relative;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(255,255,255,.025);padding:12px;margin-bottom:9px;overflow:hidden}
+.bio:last-of-type{margin-bottom:0}
+.bio-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bio-ava{width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center;font-family:Sora;font-size:11px;font-weight:800;color:#02150d;background:linear-gradient(140deg,#00ff9d,#00a86b)}
+.bio-name{font-family:Sora;font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.bio-handle{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--dim)}
+.bio-thesis{font-size:12px;line-height:1.5;color:#b9cec4;margin:0 0 9px}
+.bio-thesis q{quotes:"“" "”";color:var(--txt)}
+.bio-stats{display:flex;gap:7px;flex-wrap:wrap}
+.bio-stats span{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:3px 6px}
+.bio-stats span.loss{color:#ff9db0;border-color:rgba(255,107,138,.28)}
+.bio.locked .bio-in{filter:blur(4px);opacity:.5;pointer-events:none;user-select:none}
+.bio-lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,15,11,.25)}
+.bio-lock svg{width:16px;height:16px;stroke:var(--em);fill:none;stroke-width:2}
+.dir-foot{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center;padding-top:12px}
 .dep-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:rgba(0,255,157,.05);margin-bottom:20px}
 .dep-amt{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;letter-spacing:-.03em}
 .dep-amt small{display:block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-top:3px}
@@ -173,8 +197,12 @@ input:focus{border-color:var(--line-2);background:rgba(0,255,157,.05);box-shadow
     <section class="step on" id="s1">
       <div class="card">
         <div class="eyebrow">step 01 — identity</div>
-        <h1>Get your <em>seat</em>.</h1>
-        <p class="lede">A closed room of nine allocators, bios up front. Full profiles, a private line to each, and live calls where size gets agreed. Nothing public, nothing recycled.</p>
+        <h1>Everyone has a <em>voice</em>.</h1>
+        <p class="lede">
+          Connecting top investors, sharing market ideas, creating opportunities &amp; empowering upcoming investors.
+          <span class="brk">Enjoy 1-on-1 calls with investors. Every idea matters.</span>
+          <span class="brk emo">🤝💎🚀</span>
+        </p>
         <div class="proof">
           <div class="stack"><span>NK</span><span>DM</span><span>SR</span><span>IV</span></div>
           <div class="proof-txt"><b><span id="count">300,000</span> allocators inside</b><br>joined since the room opened</div>
@@ -272,10 +300,50 @@ input:focus{border-color:var(--line-2);background:rgba(0,255,157,.05);box-shadow
     <section class="step" id="s3">
       <div class="vip-card"><div class="vip-inner">
         <div class="crown"><svg viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8Z"/><path d="M5 19h14"/></svg></div>
-        <div class="seats"><span class="dot"></span>2 seats left this quarter</div>
+        <div class="tagrow">
+          <div class="seats"><span class="dot"></span><span id="seats">2 seats left this quarter</span></div>
+          <div class="watch"><span class="dot" style="color:var(--mut)"></span><b id="watchN">7</b> viewing now</div>
+        </div>
         <div class="eyebrow">step 03 — highest clearance</div>
         <h1>Nine names. <em>Read them</em> before you speak.</h1>
         <p class="lede">VIP 9 is the only part of the room with faces attached. Nine hosts, nine bios in full — theses, sizing, the positions they still hold and the ones they ate. Then a private line to each, and two live calls a week where size gets agreed out loud.</p>
+
+        <div class="dir">
+          <div class="dir-head"><span>the nine</span><b>3 of 9 shown</b></div>
+
+          <div class="bio"><div class="bio-in">
+            <div class="bio-top"><div class="bio-ava">NK</div><div><div class="bio-name">Nova Kaine</div><div class="bio-handle">@novakaine · 6 yrs on-chain</div></div></div>
+            <p class="bio-thesis"><q>I watch stablecoin mint velocity on L2s, not price. Mints lead price by about nine days.</q></p>
+            <div class="bio-stats"><span>41 calls</span><span>78% hit</span><span class="loss">lost 22% on OP bridge</span></div>
+          </div></div>
+
+          <div class="bio"><div class="bio-in">
+            <div class="bio-top"><div class="bio-ava">DM</div><div><div class="bio-name">Dex Marlow</div><div class="bio-handle">@dexmarlow · ex-Lido</div></div></div>
+            <p class="bio-thesis"><q>Points are a duration trade. I size by unlock schedule and never by APR.</q></p>
+            <div class="bio-stats"><span>63 calls</span><span>71% hit</span><span class="loss">wrong on EIGEN twice</span></div>
+          </div></div>
+
+          <div class="bio"><div class="bio-in">
+            <div class="bio-top"><div class="bio-ava">SR</div><div><div class="bio-name">Sana Ríos</div><div class="bio-handle">@sanarios · seed &amp; early L2</div></div></div>
+            <p class="bio-thesis"><q>I read the docs before the deck. Most teams fail on the second read, not the first.</q></p>
+            <div class="bio-stats"><span>28 calls</span><span>82% hit</span><span class="loss">sat through a full drawdown</span></div>
+          </div></div>
+
+          <div class="bio locked"><div class="bio-in">
+            <div class="bio-top"><div class="bio-ava">KM</div><div><div class="bio-name">Kenji Mori</div><div class="bio-handle">@kenjimori · perps &amp; vol</div></div></div>
+            <p class="bio-thesis"><q>Trades the funding curve, not the chart. Sizes small and stays small.</q></p>
+            <div class="bio-stats"><span>57 calls</span><span>74% hit</span></div>
+          </div><div class="bio-lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></div>
+
+          <div class="bio locked"><div class="bio-in">
+            <div class="bio-top"><div class="bio-ava">AB</div><div><div class="bio-name">Ayo Bankole</div><div class="bio-handle">@ayobank · real yield</div></div></div>
+            <p class="bio-thesis"><q>If the yield needs a token to exist, it is not real yield.</q></p>
+            <div class="bio-stats"><span>35 calls</span><span>69% hit</span></div>
+          </div><div class="bio-lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></div>
+
+          <div class="dir-foot">6 more bios open when the seat clears</div>
+        </div>
+
         <div class="price-row"><div class="price"><span>$</span>1,500</div><div class="was">per month</div></div>
         <ul class="feats">
           <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><b>Nine bios in full</b> — theses, sizing, track record, losses left in</span></li>
@@ -286,7 +354,7 @@ input:focus{border-color:var(--line-2);background:rgba(0,255,157,.05);box-shadow
         </ul>
         <div class="pays" id="pays3"><button class="pay on" data-pay="BTC">BTC</button><button class="pay" data-pay="ETH">ETH</button><button class="pay" data-pay="USDC">USDC</button></div>
         <button class="btn btn-main" id="go3">Pay $1,500 — take a seat<svg viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8Z"/></svg></button>
-        <p class="fine">Two seats left this quarter. The directory closes when they're gone.</p>
+        <p class="fine">The directory closes when the last seat goes.</p>
       </div></div>
     </section>
 
@@ -357,6 +425,7 @@ function go(name){
   segs.forEach((s,i)=>{ s.classList.toggle('done', i<seg); s.classList.toggle('on', i===seg); });
   if(name==='s2') $('#greet').textContent = S.user;
   if(name==='sd') renderDeposit();
+  if(name==='s3') armScarcity();
   if(name==='s4') buildCard();
   window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -366,6 +435,26 @@ let n = 300000 + Math.floor(Math.random()*400);
 const fmt = v => v.toLocaleString('en-US');
 $('#count').textContent = fmt(n);
 setInterval(()=>{ n += 1 + Math.floor(Math.random()*3); $('#count').textContent = fmt(n); }, 2600);
+
+/* viewers */
+let watching = 7;
+setInterval(()=>{
+  watching = Math.max(4, Math.min(13, watching + (Math.random()<.5?-1:1)));
+  const el=$('#watchN'); if(el) el.textContent = watching;
+}, 4200);
+
+/* seats */
+let seatsLeft = 2, seatTimer = null;
+function armScarcity(){
+  if(seatsLeft <= 0) return;
+  $('#seats').textContent = seatsLeft === 1 ? '1 seat left this quarter' : seatsLeft + ' seats left this quarter';
+  clearTimeout(seatTimer);
+  seatTimer = setTimeout(()=>{
+    seatsLeft = Math.max(1, seatsLeft - 1);
+    $('#seats').textContent = seatsLeft === 1 ? 'last seat this quarter' : seatsLeft + ' seats left this quarter';
+    toast('A seat was just taken.');
+  }, 52000);
+}
 
 /* password */
 const pw=$('#p'), meter=$('#meter');
@@ -487,7 +576,7 @@ $('#copy').addEventListener('click', ()=>{
   if(navigator.clipboard) navigator.clipboard.writeText(id).then(()=>toast('Copied.'),()=>toast(id)); else toast(id);
 });
 $('#restart').addEventListener('click', ()=>{
-  clearInterval(timerId);
+  clearInterval(timerId); clearTimeout(seatTimer);
   localStorage.removeItem(SESSION);
   ['u','e','p','siE','siP'].forEach(i=>$('#'+i).value='');
   meter.className='meter'; S.tier='std'; S.pay='BTC'; S.forWhat='std';
