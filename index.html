@@ -430,11 +430,16 @@ function go(name){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-/* counter */
+/* member counter — one every 30s */
 let n = 300000 + Math.floor(Math.random()*400);
 const fmt = v => v.toLocaleString('en-US');
 $('#count').textContent = fmt(n);
-setInterval(()=>{ n += 1 + Math.floor(Math.random()*3); $('#count').textContent = fmt(n); }, 2600);
+function tickCount(){
+  n += 1;
+  $('#count').textContent = fmt(n);
+  setTimeout(tickCount, 30000);
+}
+setTimeout(tickCount, 30000);
 
 /* viewers */
 let watching = 7;
